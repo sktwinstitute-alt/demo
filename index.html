@@ -66,7 +66,7 @@ body:not([data-theme="black"]) #passDisplay .w-bad{color:#b91c1c;}
 .rp-formula b{color:#4c1d95;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -284,31 +284,28 @@ body{
 #typingArea.blind{color:transparent;text-shadow:0 0 0 transparent;caret-color:var(--orange);}
 #typingArea:disabled{opacity:.5;}
 
-/* ---- PARALLEL mode: dark split-screen, passage left / your response right ---- */
+/* ---- PARALLEL mode: split-screen, passage left / your response right (follows the active theme) ---- */
 .testpanels.mode-parallel{
-  display:flex;gap:8px;background:#141210;border:1.5px solid #2c261c;border-radius:14px;
+  display:flex;gap:8px;background:var(--bg2);border:1.5px solid var(--card-bdr);border-radius:14px;
   padding:8px;margin-bottom:12px;
 }
 .testpanels.mode-parallel .passcard,
 .testpanels.mode-parallel .typewrap{
-  flex:1 1 50%;min-width:0;margin-bottom:0;background:#1b1712;border:1px solid #332c1f;border-radius:10px;
+  flex:1 1 50%;min-width:0;margin-bottom:0;background:var(--card);border:1px solid var(--card-bdr);border-radius:10px;
   max-height:280px;height:280px;overflow-y:auto;padding:0;
 }
 .testpanels.mode-parallel .panelhead{
   display:flex;justify-content:space-between;align-items:baseline;gap:6px;
   font-size:9.5px;letter-spacing:1px;text-transform:uppercase;font-weight:800;
-  color:#e8b84b;padding:9px 11px 6px;position:sticky;top:0;background:#1b1712;
+  color:var(--act1,var(--orange));padding:9px 11px 6px;position:sticky;top:0;background:var(--card);z-index:2;
 }
-.testpanels.mode-parallel .panelhead .sub{color:#8a8172;font-weight:600;text-transform:none;letter-spacing:0;font-size:10px;}
-.testpanels.mode-parallel #passDisplay{color:#e9e2d3;font-size:calc(var(--typesize) - 6px);line-height:1.75;padding:0 11px 12px;}
-.testpanels.mode-parallel #passDisplay .w-ok{color:#59d98e;}
-.testpanels.mode-parallel #passDisplay .w-bad{color:#ff8a80;}
-.testpanels.mode-parallel #passDisplay .w-cur.highlight{background:#6b5320;color:#fff4d6;border-radius:3px;}
-.testpanels.mode-parallel #passDisplay .w-prev{opacity:.45;}
+.testpanels.mode-parallel .panelhead .sub{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0;font-size:10px;}
+.testpanels.mode-parallel #passDisplay{font-size:var(--typesize);line-height:1.7;padding:0 11px 12px;}
 .testpanels.mode-parallel #typingArea{
-  color:#f3efe4;background:transparent;font-size:calc(var(--typesize) - 6px);min-height:0;height:100%;padding:0 11px 12px;
+  color:var(--ink);background:transparent;font-size:var(--typesize);min-height:0;height:100%;padding:0 11px 12px;
 }
-.testpanels.mode-parallel #typingArea::placeholder{color:#6b6455;}
+.testpanels.mode-parallel #typingArea::placeholder{color:var(--muted);}
+.testpanels.mode-parallel .typewrap:focus-within{border-color:var(--act1,var(--orange));}
 .panelhead{display:none;}
 
 .testbtnrow{display:flex;gap:10px;}
@@ -670,6 +667,86 @@ body[data-theme="black"] .timerbox.warn{color:#7a3b00;}
 body[data-theme="black"] .timerbox.danger{color:#8a0f0f;}
 body[data-theme="black"] .kbbadge{background:rgba(0,0,0,.14);}
 body[data-theme] .backbtn{color:var(--act1);}
+
+/* ===== typography: Inter/Roboto for English, Noto Sans Tamil for Tamil (mobile-first) ===== */
+:root{--enfont:'Inter','Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--linehgt:calc(var(--typesize) * 2.4);}
+.passcard{position:relative;}
+#passDisplay,#typingArea{font-family:var(--enfont);line-height:1.7;letter-spacing:.015em;word-spacing:.06em;-webkit-text-size-adjust:100%;}
+#passDisplay.tamil,#typingArea.tamil{font-family:var(--tamilfont);letter-spacing:0;line-height:1.8;word-spacing:0;}
+.previewbox{font-family:var(--enfont);}
+/* punctuation: bolder, so a comma and a full stop are easy to tell apart */
+#passDisplay .pn{font-weight:900;padding:0 .04em;}
+#passDisplay .pn.dot{font-size:1.35em;line-height:0;}
+#passDisplay .pn.com{font-size:1.25em;line-height:0;padding-right:.08em;}
+/* scrolling mode: window always shows ~4 lines, whatever the text size */
+.passcard.mode-scrolling{height:calc(var(--typesize) * 7.4 + 28px);}
+
+/* ===== LINE mode: question on one moving line, answer on one moving line ===== */
+.testpanels.mode-line{display:flex;flex-direction:column;gap:8px;}
+.passcard.mode-line{height:var(--linehgt);margin-bottom:0;padding-top:0;padding-bottom:0;}
+.passcard.mode-line #passDisplay{font-size:var(--typesize);font-weight:600;line-height:1.3;}
+.typewrap.mode-line{padding:0;}
+.typewrap.mode-line #typingArea{
+  height:var(--linehgt);min-height:0;line-height:var(--linehgt);padding:0 14px;white-space:pre;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;font-weight:600;
+}
+.typewrap.mode-line #typingArea::-webkit-scrollbar{display:none;}
+.typewrap.mode-line #typingArea::placeholder{line-height:var(--linehgt);}
+@media (orientation: landscape) and (max-height: 560px){
+  #screen-test .testpanels.mode-line{flex-direction:column;}
+  #screen-test .passcard.mode-line,#screen-test .typewrap.mode-line{flex:0 0 auto;height:var(--linehgt);}
+  #screen-test .typewrap.mode-line #typingArea{flex:0 0 auto;height:var(--linehgt);}
+}
+/* parallel on a portrait phone: stack the two panels so each gets the full width */
+@media (max-width:640px) and (orientation:portrait){
+  .testpanels.mode-parallel{flex-direction:column;}
+  .testpanels.mode-parallel .passcard,.testpanels.mode-parallel .typewrap{flex:0 0 auto;max-height:none;}
+  .testpanels.mode-parallel .passcard{height:calc(var(--typesize) * 7.8 + 44px);}
+  .testpanels.mode-parallel .typewrap{height:calc(var(--typesize) * 5.4 + 44px);}
+}
+
+/* ===== compact timer bar: more room for the passage and the answer ===== */
+.testtop{padding:6px 12px;border-radius:12px;margin-bottom:8px;gap:10px;min-height:0;}
+.testtop .tt-left{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.testtop .livestats{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:1px 10px;font-size:10px;}
+.testtop .livestats b{font-size:12px;}
+.testtop .tt-right{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto;}
+.testtop .tt-ic{font-size:17px;line-height:1;}
+.testtop .timerbox{font-size:20px;letter-spacing:1px;line-height:1.1;}
+.testtop .tt-lbl{font-size:8.5px;letter-spacing:1.6px;opacity:.85;line-height:1.2;}
+.testtop .kbbadge{margin-top:0;font-size:9px;padding:1px 7px;}
+#screen-test .timerbox{font-size:20px;}
+#screen-test > div[style*="height:26px"]{height:20px !important;}
+
+/* ===== dark mode: dropdown lists (text size, theme, ...) were light-on-light ===== */
+body[data-theme="black"]{color-scheme:dark;}
+select option,.chkitem .dd option{background:var(--card);color:var(--ink);}
+.chkitem .dd{background:var(--card);border:1px solid var(--card-bdr);border-radius:8px;padding:3px 6px;color:var(--ink);}
+
+/* ===== result report: whole wrong word circled ===== */
+.rp-box .rcw{display:inline-block;border:1.5px solid #dc2626;border-radius:999px;padding:0 .55em;color:#dc2626;background:#fff0f0;font-weight:700;line-height:1.5;margin:0 1px;}
+
+/* ===== smaller Cancel / Submit (all modes except Line) -> more room to type ===== */
+.testbtnrow{gap:8px;}
+.testbtnrow .ghostbtn,.testbtnrow .solidbtn{height:34px;min-height:0;padding:0 12px;font-size:13px;border-radius:18px;line-height:1;}
+.testbtnrow .ghostbtn{border-width:1.5px;}
+.testpanels.mode-line ~ .testbtnrow .ghostbtn,.testpanels.mode-line ~ .testbtnrow .solidbtn{height:48px;font-size:15px;border-radius:24px;}
+.testpanels.mode-line ~ .testbtnrow{gap:10px;}
+/* ===== line mode: there is spare room, so the timer is bigger ===== */
+#screen-test.lm .testtop{padding:12px 16px;}
+#screen-test.lm .testtop .timerbox{font-size:40px;letter-spacing:2px;}
+#screen-test.lm .testtop .tt-ic{font-size:26px;}
+#screen-test.lm .testtop .tt-lbl{font-size:10px;}
+#screen-test.lm .testtop .livestats{font-size:12px;}
+#screen-test.lm .testtop .livestats b{font-size:15px;}
+
+/* ===== portrait phones: the answer box takes whatever height is left ===== */
+@media (max-width:640px) and (orientation:portrait){
+  .testpanels.mode-scrolling #typingArea{min-height:max(130px, calc(100dvh - var(--typesize) * 7.4 - 28px - 200px));}
+  .passcard.mode-page{max-height:min(360px, 42dvh);}
+  .testpanels.mode-page #typingArea{min-height:max(130px, calc(100dvh - min(360px, 42dvh) - 200px));}
+  .testpanels.mode-parallel .typewrap{height:max(calc(var(--typesize) * 5.4 + 44px), calc(100dvh - var(--typesize) * 7.8 - 44px - 190px));}
+}
 </style>
 
 <div class="app" id="app">
@@ -1072,16 +1149,18 @@ body[data-theme] .backbtn{color:var(--act1);}
     <button class="backbtn" onclick="confirmQuit()">‹ Back</button>
     <div style="height:26px;"></div>
     <div class="testtop">
-      <div>
-        <div class="timerbox" id="timerBox">00:00</div>
-        <div style="font-size:10px;letter-spacing:2px;opacity:.85;">TIME LEFT</div>
+      <div class="tt-left">
+        <div class="livestats">
+          <div style="display:none">WPM <b id="liveWpm">0</b></div>
+          <div style="display:none">Words <b id="liveWords">0</b></div>
+          <div>Chars <b id="liveChars">0</b></div>
+          <div>Backspace <b id="liveBack">0</b></div>
+        </div>
         <div id="kbBadge"></div>
       </div>
-      <div class="livestats">
-        <div>WPM <b id="liveWpm">0</b></div>
-        <div>Words <b id="liveWords">0</b></div>
-        <div>Chars <b id="liveChars">0</b></div>
-        <div>Backspace <b id="liveBack">0</b></div>
+      <div class="tt-right">
+        <span class="tt-ic" aria-hidden="true">&#9201;</span>
+        <div><div class="timerbox" id="timerBox">00:00</div><div class="tt-lbl">TIME LEFT</div></div>
       </div>
     </div>
 
@@ -1262,6 +1341,16 @@ body[data-theme] .backbtn{color:var(--act1);}
 <div id="toast"></div>
 
 <script>
+/* window.storage only exists inside Claude artifacts; fall back to localStorage so Save/Load works on any host */
+if(!window.storage){
+  const mem={};
+  window.storage={
+    async get(k){ let v=null; try{ v=localStorage.getItem(k); }catch(e){ v=mem[k]??null; } return v===null?null:{key:k,value:v}; },
+    async set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } return {key:k,value:v}; },
+    async delete(k){ try{ localStorage.removeItem(k); }catch(e){ delete mem[k]; } return {key:k,deleted:true}; },
+    async list(){ return {keys:[]}; }
+  };
+}
 /* =====================================================================
    TAMIL KEYBOARD LAYOUT TABLES
    Parsed from the eKalappai Tamil99 / Typewriter keymap files supplied by
@@ -1562,7 +1651,7 @@ function applyPreviewStyles(){
   document.documentElement.style.setProperty('--typesize', $('ddTextSize').value + 'px');
   const isTA = $('selLang').value === 'ta';
   $('tamilLayoutField').style.display = isTA ? 'block' : 'none';
-  $('previewWord').style.fontFamily = isTA ? "'Noto Sans Tamil',sans-serif" : "'Poppins',sans-serif";
+  $('previewWord').style.fontFamily = isTA ? "'Noto Sans Tamil',sans-serif" : "var(--enfont)";
   $('previewWord').textContent = isTA ? 'வணக்கம்' : 'hello';
 }
 function populatePassageDropdown(){
@@ -1612,6 +1701,7 @@ function startTest(m){
   $('passCard').className = 'passcard mode-' + mode;
   $('typeWrap').className = 'typewrap mode-' + mode;
   $('testPanels').className = 'testpanels mode-' + mode;
+  $('screen-test').classList.toggle('lm', mode==='line');
   $('modeTag').textContent = mode.charAt(0).toUpperCase()+mode.slice(1)+' mode';
   $('typeLabel').style.display = 'none';
   $('passLabel').style.display = (mode==='parallel') ? 'none' : 'flex';
@@ -1631,8 +1721,9 @@ function startTest(m){
   // attempt. Reset both axes; a plain (non-smooth) jump so it's instant and
   // never visibly fights with renderPassage's own auto-scroll-to-current-
   // word behavior, which only kicks in once actual typing begins.
-  $('passCard').scrollTop = 0;
-  $('passCard').scrollLeft = 0;
+  lastTAValue = ''; lastTASelection = 0;           // otherwise the first keystroke of the new attempt is diffed against the old text
+  $('typingArea').setAttribute('wrap', mode==='line' ? 'off' : 'soft');
+  resetPassageScroll();
   updateTimerDisplay(timeLimitSecs);
   $('timerBox').className = 'timerbox';
   $('liveWpm').textContent = '0';
@@ -1648,13 +1739,9 @@ function startTest(m){
   // has flipped visibility and the browser has had a chance to lay out and
   // paint), which is the standard way to win against that kind of
   // visibility/layout race without touching typing/timer/cursor logic.
-  requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-      $('passCard').scrollTop = 0;
-      $('passCard').scrollLeft = 0;
-    });
-  });
-  setTimeout(()=>$('typingArea').focus(), 80);
+  requestAnimationFrame(()=>{ requestAnimationFrame(resetPassageScroll); });
+  setTimeout(resetPassageScroll, 250);
+  setTimeout(()=>{ $('typingArea').focus(); resetPassageScroll(); }, 80);
 }
 
 function confirmQuit(){
@@ -1667,6 +1754,9 @@ function confirmQuit(){
 /* =====================================================================
    PASSAGE RENDERING (word-level highlight / underline / mistakes)
 ===================================================================== */
+function wrapPunct(tok){
+  return tok.split(/([,.;:!?])/).map(p=>/^[,.;:!?]$/.test(p) ? `<span class="pn ${p==='.'?'dot':(p===','?'com':'oth')}">${p}</span>` : esc(p)).join('');
+}
 function renderPassage(typed){
   const origWords = passageText.split(/(\s+)/);
   let completed = [];
@@ -1697,7 +1787,7 @@ function renderPassage(typed){
     } else if(CFG.prevWord && thisWordIdx === curWordIdx - 1){
       cls += ' w-prev';
     }
-    html += `<span class="${cls.trim()}">${esc(tok)}</span>`;
+    html += `<span class="${cls.trim()}">${wrapPunct(tok)}</span>`;
     wIdx++;
   });
 
@@ -1731,39 +1821,49 @@ function renderPassage(typed){
   }
 }
 
+// All three helpers scroll to an ABSOLUTE position computed from layout (offsetTop/offsetLeft inside the
+// passage card), never "by" a delta measured from the on-screen rect. A delta measured while a previous
+// smooth scroll is still animating (always the case with large text, where each word is a longer jump)
+// drifts and the current word ends up off-centre or out of view.
 function smoothScrollToCurrent(container, curEl){
   if(!curEl || !container) return;
-  const cRect = container.getBoundingClientRect();
-  const eRect = curEl.getBoundingClientRect();
-  const offset = (eRect.top + eRect.height/2) - (cRect.top + cRect.height/2);
-  if(Math.abs(offset) > 2){
-    container.scrollBy({top: offset, behavior:'smooth'});
-  }
+  const top = curEl.offsetTop - (container.clientHeight - curEl.offsetHeight)/2;
+  container.scrollTo({top: Math.max(0, top), behavior:'smooth'});
 }
-
 function smoothScrollToCurrentH(container, curEl){
   if(!curEl || !container) return;
-  const cRect = container.getBoundingClientRect();
-  const eRect = curEl.getBoundingClientRect();
-  const offset = (eRect.left + eRect.width/2) - (cRect.left + cRect.width/2);
-  if(Math.abs(offset) > 2){
-    container.scrollBy({left: offset, behavior:'smooth'});
-  }
+  const left = curEl.offsetLeft - (container.clientWidth - curEl.offsetWidth)/2;
+  container.scrollTo({left: Math.max(0, left), behavior:'smooth'});
 }
-
 function smoothScrollIntoViewIfNeeded(container, curEl){
   if(!curEl || !container) return;
-  const cRect = container.getBoundingClientRect();
-  const eRect = curEl.getBoundingClientRect();
-  const margin = 6; // small breathing room from the card edges
-  if(eRect.top < cRect.top + margin){
-    // current word is above the visible area (e.g. after backspacing) -> scroll up
-    container.scrollBy({top: (eRect.top - cRect.top) - margin, behavior:'smooth'});
-  } else if(eRect.bottom > cRect.bottom - margin){
-    // current word is below the visible area -> scroll down
-    container.scrollBy({top: (eRect.bottom - cRect.bottom) + margin, behavior:'smooth'});
-  }
+  const margin = 8, top = curEl.offsetTop, bottom = top + curEl.offsetHeight;
+  if(top < container.scrollTop + margin) container.scrollTo({top: Math.max(0, top - margin), behavior:'smooth'});
+  else if(bottom > container.scrollTop + container.clientHeight - margin) container.scrollTo({top: bottom - container.clientHeight + margin, behavior:'smooth'});
 }
+function followCurrent(){
+  const pc=$('passCard'), cur=$('passDisplay').querySelector('.w-cur');
+  if(!cur){ return; }
+  if(!started && pc.scrollTop===0 && pc.scrollLeft===0) return;
+  if(mode==='line') smoothScrollToCurrentH(pc,cur);
+  else if(mode==='page') smoothScrollIntoViewIfNeeded(pc,cur);
+  else smoothScrollToCurrent(pc,cur);
+}
+function resetPassageScroll(){
+  const pc=$('passCard'), ta=$('typingArea');
+  [pc,ta].forEach(el=>{ el.style.scrollBehavior='auto'; el.scrollTop=0; el.scrollLeft=0; });
+  requestAnimationFrame(()=>{ pc.style.scrollBehavior=''; ta.style.scrollBehavior=''; });
+}
+// text size / orientation / window size changed: re-centre on the current word with the new layout
+['resize','orientationchange'].forEach(ev=>window.addEventListener(ev,()=>{
+  const sc=$('screen-test'); if(!sc || !sc.classList.contains('active')) return;
+  setTimeout(()=>{ if(!started) resetPassageScroll(); else followCurrent(); },120);
+}));
+// line mode: mouse wheel / trackpad scroll the one-line paragraph sideways (touch swipe already does)
+$('passCard').addEventListener('wheel',e=>{
+  if(mode!=='line') return;
+  if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ e.preventDefault(); e.currentTarget.scrollBy({left:e.deltaY, behavior:'auto'}); }
+},{passive:false});
 
 /* =====================================================================
    TIMER
@@ -2059,7 +2159,7 @@ let lastTASelection = 0;
 
 TA.addEventListener('keydown', e=>{
   if(submitted){ e.preventDefault(); return; }
-  if(e.key === 'Delete' || e.key === 'Tab'){ e.preventDefault(); return; }
+  if(e.key === 'Delete' || e.key === 'Tab' || (mode==='line' && e.key==='Enter')){ e.preventDefault(); return; }
   // Count every physical Backspace press here (hardware keyboards, incl. key-repeat, Ctrl+Backspace and a press with nothing to delete).
   if(e.key === 'Backspace'){ countBackspace(); bsKeyPending = true; setTimeout(()=>{ bsKeyPending=false; }, 150); } else bsKeyPending = false;
   if(e.ctrlKey || e.metaKey || e.altKey) return; // let browser shortcuts through
@@ -2140,7 +2240,7 @@ TA.addEventListener('input', e=>{
     TA.setSelectionRange(oldEnd, oldEnd);
     // Soft keyboards (no usable keydown) report Backspace as a delete-backward input. Length changes alone
     // (Tamil composer / IME rewriting text) are NOT Backspace presses and are never counted.
-    if(/^delete(ContentBackward|WordBackward|SoftLineBackward|HardLineBackward|CompositionText)$/.test(e.inputType||'')
+    if((e.inputType||'') === 'deleteContentBackward'
        ){
       if(bsKeyPending) bsKeyPending = false; else countBackspace();
     }
@@ -2160,7 +2260,7 @@ function onTypingChanged(){
   renderPassage(TA.value);
   updateLiveStats();
   // keep the answer box scrolling in step with the passage as the student types
-  TA.scrollTop = TA.scrollHeight;
+  if(mode === 'line') TA.scrollLeft = TA.scrollWidth; else TA.scrollTop = TA.scrollHeight;
   if(mode === 'parallel'){
     const st = $('panelHeadStatus');
     if(st) st.textContent = started ? 'Typing…' : 'Waiting for first keystroke…';
@@ -2503,7 +2603,7 @@ function buildReportHTML(r){
   chips.push(['#dc2626',r.errors,'Mistakes'],['#16a34a',r.correctChars,'Correct chars'],['#2563eb',r.netWpm,'Net WPM'],['#0891b2',r.grossWpm,'Gross WPM'],['#c026d3',r.accuracy+'%','Accuracy']);
   const chipHTML = chips.map(c=>`<div class="rp-chip" style="background:${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')
     + `<div class="rp-chip bs"><b>${backspaceCount}</b><span>⌫ Backspace used</span></div>`;
-  const circ = t => Array.from(t).map(c=>`<span class="rc">${esc(c)}</span>`).join('');
+  const circ = t => `<span class="rcw">${esc(t)}</span>`;
   const orig = r.compare.origRender.map(t=>{
     if(t.cls==='sub'||t.cls==='omit') return `<span class="rm">${esc(t.text)}</span>`;
     if(t.cls==='tail-ignored'||t.cls==='tail') return `<span class="rt">${esc(t.text)}</span>`;
@@ -2877,6 +2977,7 @@ async function captureResultsCanvas(){
 }
 
 async function downloadResultPDF(){
+  if(!document.querySelector('#reportCard .rp')){ toast('Finish a test first'); return; }
   const btn = $('btnDownloadPdf');
   const orig = btn ? btn.textContent : '';
   try{
@@ -2909,6 +3010,7 @@ async function downloadResultPDF(){
 }
 
 async function shareResultImage(){
+  if(!document.querySelector('#reportCard .rp')){ toast('Finish a test first'); return; }
   const btn = $('btnShareResult');
   const orig = btn ? btn.textContent : '';
   try{
